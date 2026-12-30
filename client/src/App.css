@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f6f6;
+  --panel: #ffffff;
+  --text: #14262b;
+  --line: #d3dfe0;
+  --accent: #0f6e73;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1b1e; --panel: #172629; --text: #e6f0f0; --line: #2c4146; --accent: #1f8a8f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+.app { max-width: 720px; height: 100dvh; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { margin: 0; font-size: 1.3rem; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 8px 16px; background: transparent; color: inherit; }
+form button { background: var(--accent); color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.empty { margin: auto; opacity: 0.7; }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.user { align-self: flex-end; background: var(--accent); color: #fff; }
+.bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); }
+form { display: flex; gap: 8px; }
+form input { flex: 1; min-width: 0; font: inherit; padding: 12px; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.attach { display: grid; place-items: center; width: 46px; font-size: 1.5rem; cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.attach input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.attach:focus-within { border-color: var(--accent); }
+.chip { align-self: flex-start; padding: 4px 4px 4px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+
+.bot { white-space: normal; overflow-x: auto; flex-shrink: 0; }
+.bot table { border-collapse: collapse; }
+.bot th, .bot td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+
+.bot table { overflow-wrap: normal; }
+.bot th, .bot td { min-width: 120px; vertical-align: top; }
